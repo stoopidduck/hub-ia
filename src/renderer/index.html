@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Hub IA</title>
+  <style>
+    :root { --w: 68px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #161616; font-family: "Segoe UI", system-ui, sans-serif; user-select: none; }
+    nav {
+      position: fixed; inset: 0 auto 0 0; width: var(--w);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding-top: 14px; background: #161616; border-right: 1px solid #2a2a2a;
+    }
+    button.svc {
+      position: relative; width: 44px; height: 44px; border-radius: 12px; border: none; cursor: pointer;
+      background: var(--c); opacity: .5; filter: saturate(.6);
+      transition: opacity .15s, filter .15s, border-radius .15s, transform .1s;
+    }
+    button.svc img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; pointer-events: none; }
+    button.svc.active, button.svc:hover { filter: none; }
+    button.svc:hover { opacity: .85; }
+    button.svc:active { transform: scale(.94); }
+    button.svc.active { opacity: 1; border-radius: 14px; }
+    button.svc.active::before {
+      content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 4px;
+      border-radius: 0 4px 4px 0; background: #fff;
+    }
+    .hint { margin-top: auto; color: #555; font-size: 10px; text-align: center; line-height: 1.4; }
+    .copy { margin: 8px 0 12px; padding-top: 8px; border-top: 1px solid #2a2a2a; width: 52px;
+            color: #6a6a6a; font-size: 9px; text-align: center; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="hint">Ctrl+1…4<br>clic der.<br>= opciones</div>
+    <div class="copy" title="Copyright © 2026 stoopiDEV">© 2026<br>stoopiDEV</div>
+  </nav>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "hub-ia",
+  "productName": "Hub IA",
+  "version": "1.0.0",
+  "description": "Claude, ChatGPT, Gemini y Copilot en una sola aplicación",
+  "author": "stoopiDEV",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "local.hubia.app",
+    "productName": "Hub IA",
+    "copyright": "Copyright © 2026 stoopiDEV",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "HubIA-portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
